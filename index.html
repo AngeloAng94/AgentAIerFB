@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/assets/agentaier-mark.svg" />
+  <link rel="apple-touch-icon" href="/assets/agentaier-mark.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script>
+    // Apply the stored theme before first paint so the app never flashes the wrong one.
+    try {
+      if (localStorage.getItem("anthera-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+        document.documentElement.style.colorScheme = "dark";
+      }
+    } catch (e) {
+      /* storage unavailable — the default light theme still applies */
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b1f" />
+  <meta name="description" content="AgentAIer — the AI Agent Operating System by ANTHERA. Describe an agent, build it, test it, run it." />
+  <title>AgentAIer — AI Agent Operating System by ANTHERA</title>
+</head>
+
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

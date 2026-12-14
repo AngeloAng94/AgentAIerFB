@@ -1,0 +1,17 @@
+{
+  "name": "AgentAIer — AI Agent Operating System by ANTHERA",
+  "short_name": "AgentAIer",
+  "description": "AgentAIer is the AI Agent Operating System by ANTHERA: describe an agent in natural language, then build, validate, test and run it.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b1f",
+  "theme_color": "#050b1f",
+  "icons": [
+    {
+      "src": "/assets/agentaier-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

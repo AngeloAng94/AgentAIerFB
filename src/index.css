@@ -42,74 +42,134 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Anthera AgentAIer — Playful, warm theme */
+/* Anthera type system: Space Grotesk headings, Inter body, JetBrains Mono labels. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/**
+ * Anthera Systems brand tokens (shared with PowerLeave and GOVERN.AI).
+ *
+ *   gradient   #D6F3FC → #6FC3F6 → #2F82E0 → #0E48B8
+ *   blue       oklch(0.63 0.19 260)
+ *   indigo     oklch(0.55 0.22 280)
+ *   cyan       oklch(0.72 0.15 200)
+ *   navy       #0E1428 → #070A16
+ */
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.98 0.004 80);
-  --foreground: oklch(0.18 0.01 60);
+  --radius: 1rem;
+  --anthera-blue: oklch(0.63 0.19 260);
+  --anthera-indigo: oklch(0.55 0.22 280);
+  --anthera-cyan: oklch(0.72 0.15 200);
+  /* Light surfaces need the darker stops to stay readable (see .dark below
+     for the full four-stop family gradient, pale cyan included). */
+  --anthera-gradient: linear-gradient(120deg, #0e48b8 0%, #2f82e0 55%, #1f6fd0 100%);
+
+  --background: oklch(0.985 0.004 250);
+  --foreground: oklch(0.22 0.03 262);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.01 60);
+  --card-foreground: oklch(0.22 0.03 262);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.01 60);
-  --primary: oklch(0.55 0.17 275);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.01 280);
-  --secondary-foreground: oklch(0.28 0.02 275);
-  --muted: oklch(0.965 0.006 80);
-  --muted-foreground: oklch(0.48 0.015 60);
-  --accent: oklch(0.93 0.02 280);
-  --accent-foreground: oklch(0.28 0.02 275);
+  --popover-foreground: oklch(0.22 0.03 262);
+  --primary: oklch(0.55 0.19 260);
+  --primary-foreground: oklch(0.99 0.004 250);
+  --secondary: oklch(0.95 0.012 250);
+  --secondary-foreground: oklch(0.3 0.05 262);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.48 0.03 258);
+  --accent: oklch(0.94 0.025 225);
+  --accent-foreground: oklch(0.3 0.05 262);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.006 80);
-  --input: oklch(0.92 0.006 80);
-  --ring: oklch(0.55 0.17 275);
-  --chart-1: oklch(0.55 0.17 275);
-  --chart-2: oklch(0.65 0.17 160);
-  --chart-3: oklch(0.72 0.16 55);
-  --chart-4: oklch(0.58 0.18 330);
-  --chart-5: oklch(0.62 0.15 25);
-  --sidebar: oklch(0.975 0.005 80);
-  --sidebar-foreground: oklch(0.18 0.01 60);
-  --sidebar-primary: oklch(0.55 0.17 275);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.93 0.02 280);
-  --sidebar-accent-foreground: oklch(0.28 0.02 275);
-  --sidebar-border: oklch(0.92 0.006 80);
-  --sidebar-ring: oklch(0.55 0.17 275);
+  --border: oklch(0.9 0.012 252);
+  --input: oklch(0.9 0.012 252);
+  --ring: oklch(0.63 0.19 260);
+  --chart-1: oklch(0.63 0.19 260);
+  --chart-2: oklch(0.72 0.15 200);
+  --chart-3: oklch(0.55 0.22 280);
+  --chart-4: oklch(0.47 0.17 265);
+  --chart-5: oklch(0.78 0.13 215);
+  --sidebar: oklch(0.975 0.008 250);
+  --sidebar-foreground: oklch(0.22 0.03 262);
+  --sidebar-primary: oklch(0.55 0.19 260);
+  --sidebar-primary-foreground: oklch(0.99 0.004 250);
+  --sidebar-accent: oklch(0.94 0.025 225);
+  --sidebar-accent-foreground: oklch(0.3 0.05 262);
+  --sidebar-border: oklch(0.9 0.012 252);
+  --sidebar-ring: oklch(0.63 0.19 260);
 }
 
 .dark {
-  --background: oklch(0.15 0.01 275);
-  --foreground: oklch(0.95 0.006 80);
-  --card: oklch(0.19 0.012 275);
-  --card-foreground: oklch(0.95 0.006 80);
-  --popover: oklch(0.19 0.012 275);
-  --popover-foreground: oklch(0.95 0.006 80);
-  --primary: oklch(0.70 0.18 275);
-  --primary-foreground: oklch(0.15 0.01 275);
-  --secondary: oklch(0.24 0.018 275);
-  --secondary-foreground: oklch(0.90 0.008 80);
-  --muted: oklch(0.24 0.018 275);
-  --muted-foreground: oklch(0.68 0.02 80);
-  --accent: oklch(0.24 0.022 275);
-  --accent-foreground: oklch(0.90 0.008 80);
+  --anthera-gradient: linear-gradient(
+    120deg,
+    #d6f3fc 0%,
+    #6fc3f6 36%,
+    #2f82e0 70%,
+    #0e48b8 100%
+  );
+  --background: oklch(0.13 0.02 260);
+  --foreground: oklch(0.96 0.008 250);
+  --card: oklch(0.175 0.03 262);
+  --card-foreground: oklch(0.96 0.008 250);
+  --popover: oklch(0.175 0.03 262);
+  --popover-foreground: oklch(0.96 0.008 250);
+  --primary: oklch(0.63 0.19 260);
+  --primary-foreground: oklch(0.99 0.004 250);
+  --secondary: oklch(0.22 0.035 262);
+  --secondary-foreground: oklch(0.92 0.01 250);
+  --muted: oklch(0.2 0.03 262);
+  --muted-foreground: oklch(0.72 0.025 250);
+  --accent: oklch(0.25 0.045 258);
+  --accent-foreground: oklch(0.96 0.01 250);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.70 0.18 275);
-  --chart-1: oklch(0.70 0.18 275);
-  --chart-2: oklch(0.65 0.15 160);
-  --chart-3: oklch(0.75 0.15 55);
-  --chart-4: oklch(0.60 0.16 330);
-  --chart-5: oklch(0.65 0.14 25);
-  --sidebar: oklch(0.17 0.01 275);
-  --sidebar-foreground: oklch(0.95 0.006 80);
-  --sidebar-primary: oklch(0.70 0.18 275);
-  --sidebar-primary-foreground: oklch(0.95 0.006 80);
-  --sidebar-accent: oklch(0.24 0.022 275);
-  --sidebar-accent-foreground: oklch(0.90 0.008 80);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.70 0.18 275);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.15 200);
+  --chart-1: oklch(0.63 0.19 260);
+  --chart-2: oklch(0.72 0.15 200);
+  --chart-3: oklch(0.55 0.22 280);
+  --chart-4: oklch(0.52 0.17 265);
+  --chart-5: oklch(0.8 0.12 215);
+  --sidebar: oklch(0.15 0.025 261);
+  --sidebar-foreground: oklch(0.96 0.008 250);
+  --sidebar-primary: oklch(0.63 0.19 260);
+  --sidebar-primary-foreground: oklch(0.99 0.004 250);
+  --sidebar-accent: oklch(0.24 0.04 258);
+  --sidebar-accent-foreground: oklch(0.96 0.01 250);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.15 200);
+}
+
+/* ── Anthera brand helpers (shared with the other Anthera products) ───────── */
+
+/* The four-stop brand gradient as a thin rule or a filled block. */
+.anthera-gradient-bar {
+  background-image: var(--anthera-gradient);
+}
+
+/* The same gradient as text (used only on a word of a heading). */
+.anthera-gradient-text {
+  background-image: var(--anthera-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Discreet blue → cyan glow behind hero content. Never a heavy bloom. */
+/* Discreet blue → cyan glow behind hero content. Never a heavy bloom, and
+   masked so the container never shows a hard edge. */
+.anthera-glow {
+  background:
+    radial-gradient(42rem 22rem at 50% 0%, oklch(0.63 0.19 260 / 16%), transparent 70%),
+    radial-gradient(30rem 18rem at 80% 10%, oklch(0.72 0.15 200 / 11%), transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+
+/* Soft card lift, tuned for the dark navy surface. */
+.anthera-shadow {
+  box-shadow: 0 18px 40px -28px oklch(0.55 0.22 280 / 55%);
 }
 
 @layer base {
@@ -117,7 +177,19 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: oklch(0.63 0.19 260 / 30%);
   }
   button:not([disabled]),
   [role="button"]:not([disabled]) {

@@ -21,8 +21,12 @@ export type Theme = "light" | "dark";
 /** Same persistence approach as the IT/EN preference (`anthera-lang`). */
 const STORAGE_KEY = "anthera-theme";
 
-/** Light is the default for anyone without a stored preference. */
-export const DEFAULT_THEME: Theme = "light";
+/**
+ * Dark is the default for anyone without a stored preference: the Anthera
+ * family surface (antherasystems.com, PowerLeave, GOVERN.AI) is dark navy.
+ * A stored "light" choice is always honoured.
+ */
+export const DEFAULT_THEME: Theme = "dark";
 
 interface ThemeContextValue {
   theme: Theme;

@@ -120,9 +120,12 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      {/* Anthera brand rule — the same four-stop gradient as the family site. */}
+      <div aria-hidden className="anthera-gradient-bar absolute inset-x-0 top-0 z-[60] h-[3px]" />
+
       {/* ── Navigation ── */}
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-6">
           <button
             type="button"
@@ -209,12 +212,12 @@ export default function Landing() {
 
       {/* ── Hero ── */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.04] via-transparent to-transparent" />
-        <div className="absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-primary/[0.05] blur-[120px]" />
+        {/* Discreet blue → cyan glow, never a heavy bloom. */}
+        <div aria-hidden className="anthera-glow pointer-events-none absolute inset-0" />
 
         <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-24 text-center">
           <motion.div {...fadeUp}>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-medium text-primary">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-primary">
               <Sparkles className="h-3.5 w-3.5" />
               {L.badge}
             </div>
@@ -225,7 +228,7 @@ export default function Landing() {
             transition={{ ...fadeUp.transition, delay: 0.1 }}
             className="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
           >
-            {L.h1a} <span className="text-primary">{L.h1b}</span>
+            {L.h1a} <span className="anthera-gradient-text">{L.h1b}</span>
           </motion.h1>
 
           <motion.p
@@ -244,7 +247,7 @@ export default function Landing() {
             <button
               type="button"
               onClick={goDemo}
-              className="inline-flex items-center gap-2 rounded-2xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/25"
+              className="anthera-shadow inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90"
             >
               <FlaskConical className="h-4 w-4" />
               {L.tryDemo}
@@ -252,7 +255,7 @@ export default function Landing() {
             <button
               type="button"
               onClick={goGetStarted}
-              className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground transition-all hover:bg-accent"
+              className="inline-flex items-center gap-2 rounded-xl border border-border/70 bg-card/60 px-7 py-3.5 text-sm font-semibold text-foreground transition-all hover:border-primary/40 hover:bg-accent"
             >
               {L.ctaButton}
               <ArrowRight className="h-4 w-4" />
@@ -270,7 +273,7 @@ export default function Landing() {
       </section>
 
       {/* ── Examples ── */}
-      <section id="examples" className="border-t border-border/60 bg-muted/30">
+      <section id="examples" className="border-t border-border/60 bg-card/25">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -279,7 +282,7 @@ export default function Landing() {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <p className="text-xs font-medium uppercase tracking-wider text-primary">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
               {L.navExamples}
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">{L.examplesTitle}</h2>
@@ -299,7 +302,7 @@ export default function Landing() {
                 type="button"
                 variants={fadeUp}
                 onClick={() => openExample(example.prompt)}
-                className="group flex h-full flex-col rounded-2xl border border-border/60 bg-card p-5 text-left transition-all hover:border-primary/30 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                className="anthera-shadow group flex h-full flex-col rounded-2xl border border-border/70 bg-card p-5 text-left transition-all hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 aria-label={`${L.exampleCta}: ${example.title}`}
               >
                 <span className="flex items-center gap-2">
@@ -309,7 +312,7 @@ export default function Landing() {
                 <span className="mt-2 flex-1 text-xs leading-relaxed text-muted-foreground">
                   {example.description}
                 </span>
-                <span className="mt-3 line-clamp-3 rounded-xl bg-muted/60 p-2.5 text-[11px] leading-relaxed text-muted-foreground">
+                <span className="mt-3 line-clamp-3 rounded-xl border border-border/50 bg-muted/50 p-2.5 font-mono text-[11px] leading-relaxed text-muted-foreground">
                   {example.prompt}
                 </span>
                 <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">
@@ -334,7 +337,7 @@ export default function Landing() {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <p className="text-xs font-medium uppercase tracking-wider text-primary">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
               {L.howItWorks}
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">{L.stepsTitle}</h2>
@@ -352,9 +355,9 @@ export default function Landing() {
               <motion.div
                 key={step.number}
                 variants={fadeUp}
-                className="group relative rounded-2xl border border-border/60 bg-card p-6 transition-all hover:border-primary/20 hover:shadow-lg"
+                className="anthera-shadow group relative rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-primary/40"
               >
-                <span className="text-4xl font-bold text-primary/15 transition-colors group-hover:text-primary/25">
+                <span className="font-mono text-4xl font-bold text-primary/20 transition-colors group-hover:text-primary/35">
                   {step.number}
                 </span>
                 <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
@@ -368,7 +371,7 @@ export default function Landing() {
       </section>
 
       {/* ── Features ── */}
-      <section className="border-t border-border/60 bg-muted/30">
+      <section className="border-t border-border/60 bg-card/25">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -377,7 +380,7 @@ export default function Landing() {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <p className="text-xs font-medium uppercase tracking-wider text-primary">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
               {L.featuresTitle}
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">{L.featuresSubtitle}</h2>
@@ -394,9 +397,9 @@ export default function Landing() {
               <motion.div
                 key={feature.title}
                 variants={fadeUp}
-                className="group rounded-2xl border border-border/60 bg-card p-6 transition-all hover:border-primary/20 hover:shadow-lg"
+                className="anthera-shadow group rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-primary/40"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <feature.icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold">{feature.title}</h3>
@@ -419,7 +422,7 @@ export default function Landing() {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <p className="text-xs font-medium uppercase tracking-wider text-primary">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
               {L.modesTitle}
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">{L.modesSubtitle}</h2>
@@ -433,7 +436,7 @@ export default function Landing() {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2"
           >
-            <div className="rounded-2xl border border-primary/25 bg-primary/[0.03] p-6">
+            <div className="rounded-2xl border border-primary/30 bg-primary/[0.06] p-6">
               <h3 className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                 <FlaskConical className="h-4 w-4" />
                 {L.demoTitle}
@@ -448,7 +451,7 @@ export default function Landing() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-border/60 bg-card p-6">
+            <div className="rounded-2xl border border-border/70 bg-card p-6">
               <h3 className="inline-flex items-center gap-2 text-sm font-semibold">
                 <Radio className="h-4 w-4 text-primary" />
                 {L.liveTitle}
@@ -472,7 +475,7 @@ export default function Landing() {
       </section>
 
       {/* ── Trust ── */}
-      <section className="border-t border-border/60 bg-muted/30">
+      <section className="border-t border-border/60 bg-card/25">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -481,7 +484,7 @@ export default function Landing() {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <p className="text-xs font-medium uppercase tracking-wider text-primary">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
               {L.trustTitle}
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">{L.trustSubtitle}</h2>
@@ -498,7 +501,7 @@ export default function Landing() {
               <motion.div
                 key={item.title}
                 variants={fadeUp}
-                className="rounded-2xl border border-border/60 bg-card p-6"
+                className="rounded-2xl border border-border/70 bg-card p-6"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -525,7 +528,7 @@ export default function Landing() {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <p className="text-xs font-medium uppercase tracking-wider text-primary">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
               {L.comparisonTitle}
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">{L.comparisonSubtitle}</h2>
@@ -539,7 +542,7 @@ export default function Landing() {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2"
           >
-            <div className="rounded-2xl border border-border/60 bg-card p-6">
+            <div className="rounded-2xl border border-border/70 bg-card p-6">
               <h3 className="text-sm font-semibold text-muted-foreground">{L.chatbotTitle}</h3>
               <ul className="mt-4 space-y-2.5">
                 {L.chatbotItems.map((item) => (
@@ -550,7 +553,7 @@ export default function Landing() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-primary/30 bg-primary/[0.03] p-6">
+            <div className="rounded-2xl border border-primary/30 bg-primary/[0.06] p-6">
               <h3 className="text-sm font-semibold text-primary">{L.agentTitle}</h3>
               <ul className="mt-4 space-y-2.5">
                 {L.agentItems.map((item) => (
@@ -566,7 +569,7 @@ export default function Landing() {
       </section>
 
       {/* ── Closing CTA ── */}
-      <section className="border-t border-border/60 bg-muted/30">
+      <section className="border-t border-border/60 bg-card/25">
         <div className="mx-auto max-w-6xl px-6 py-24 text-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -580,7 +583,7 @@ export default function Landing() {
               <button
                 type="button"
                 onClick={goGetStarted}
-                className="inline-flex items-center gap-2 rounded-2xl bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/25"
+                className="anthera-shadow inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90"
               >
                 {L.ctaButton}
                 <ArrowRight className="h-4 w-4" />
@@ -588,7 +591,7 @@ export default function Landing() {
               <button
                 type="button"
                 onClick={() => scrollTo("how-it-works")}
-                className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card px-8 py-3.5 text-sm font-semibold text-foreground transition-all hover:bg-accent"
+                className="inline-flex items-center gap-2 rounded-xl border border-border/70 bg-card/60 px-8 py-3.5 text-sm font-semibold text-foreground transition-all hover:border-primary/40 hover:bg-accent"
               >
                 {L.ctaSecondary}
               </button>
